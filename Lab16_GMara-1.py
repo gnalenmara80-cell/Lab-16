@@ -12,22 +12,27 @@ import matplotlib.pyplot as plt
 
 
 def read_unemployment_data(filename):
-    dates = []
-    rates = []
+    dates = []   # MUST be inside the function
+    rates = []   # MUST be inside the function
 
+    # Read and process the CSV file
     try:
         with open(filename, "r") as file:
             reader = csv.reader(file)
 
             for index, row in enumerate(reader):
                 if index == 0:
-                    continue
+                    continue  # skip header
 
+                # Parse each data row
                 try:
-                    date = datetime.strptime(row[0], "%Y-%m")
+                   
+                    date = datetime.strptime(row[0], "%Y-%m-%d")
                     rate = float(row[1])
+
                     dates.append(date)
                     rates.append(rate)
+
                 except:
                     continue
 
@@ -37,6 +42,7 @@ def read_unemployment_data(filename):
     return dates, rates
 
 
+# Create the plot
 def create_plot(dates, rates, output_file):
     plt.figure(figsize=(10, 5))
     plt.plot(dates, rates, color="blue", linewidth=1)
@@ -55,6 +61,12 @@ def main():
     output_image = "ohio_unemployment.png"
 
     dates, rates = read_unemployment_data(csv_file)
+
+    # Debug check (optional)
+    print("Dates loaded:", len(dates))
+    print("Rates loaded:", len(rates))
+
+    # Generate the plot image
     create_plot(dates, rates, output_image)
 
 
